@@ -1,0 +1,14 @@
+package week11.st991708434.finalproject.model
+
+data class ChatMessage(
+    val id: String = "",
+    val content: String = "",
+    val role: ChatRole = ChatRole.USER,
+    val attachedRecipeId: String? = null
+)
+
+enum class ChatRole {
+    USER,
+    MODEL,
+    SYSTEM
+}

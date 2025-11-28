@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "1051246758296",
+    "firebase_url": "https://android-class-64339-default-rtdb.firebaseio.com",
+    "project_id": "android-class-64339",
+    "storage_bucket": "android-class-64339.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1051246758296:android:5e4b7440f8e926612403ed",
+        "android_client_info": {
+          "package_name": "week.raj991708434.inclass1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP3KXa_QqeqcUkSklw7HlSLc1mWm-sm8s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1051246758296:android:fc3338cecb3a3e7f2403ed",
+        "android_client_info": {
+          "package_name": "week11.st991708434.finalproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP3KXa_QqeqcUkSklw7HlSLc1mWm-sm8s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1051246758296:android:9ef5ac634207044b2403ed",
+        "android_client_info": {
+          "package_name": "week9.raj991708434.org"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBP3KXa_QqeqcUkSklw7HlSLc1mWm-sm8s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
