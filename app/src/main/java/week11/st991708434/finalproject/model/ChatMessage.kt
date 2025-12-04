@@ -4,7 +4,8 @@ data class ChatMessage(
     val id: String = "",
     val content: String = "",
     val role: ChatRole = ChatRole.USER,
-    val attachedRecipeId: String? = null
+    val recipeTitle: String? = null,  // For AI messages, show which recipe was generated
+    val timestamp: Long = System.currentTimeMillis()
 )
 
 enum class ChatRole {
