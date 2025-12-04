@@ -14,7 +14,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -67,7 +69,7 @@ fun SignUpScreen(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    imageVector = Icons.Default.Info,
+                    imageVector = Icons.Default.Restaurant,
                     contentDescription = "NutriChat Logo",
                     modifier = Modifier.size(40.dp),
                     tint = MaterialTheme.colorScheme.onPrimary
@@ -134,9 +136,9 @@ fun SignUpScreen(
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) {
-                            Icons.Default.Info
+                            Icons.Default.VisibilityOff
                         } else {
-                            Icons.Default.Info
+                            Icons.Default.Visibility
                         },
                         contentDescription = if (passwordVisible) "Hide password" else "Show password"
                     )
@@ -174,9 +176,9 @@ fun SignUpScreen(
                 IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
                     Icon(
                         imageVector = if (confirmPasswordVisible) {
-                            Icons.Default.Info
+                            Icons.Default.VisibilityOff
                         } else {
-                            Icons.Default.Info
+                            Icons.Default.Visibility
                         },
                         contentDescription = if (confirmPasswordVisible) "Hide password" else "Show password"
                     )
