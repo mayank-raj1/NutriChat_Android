@@ -10,7 +10,7 @@
         <exclude .../>
         -->
     </cloud-backup>
-    <!--
+    <!--R
     <device-transfer>
         <include .../>
         <exclude .../>
