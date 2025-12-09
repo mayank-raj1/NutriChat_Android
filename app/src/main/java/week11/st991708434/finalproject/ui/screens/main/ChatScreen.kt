@@ -19,14 +19,18 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import week11.st991708434.finalproject.model.ChatMessage
 import week11.st991708434.finalproject.model.ChatRole
+import week11.st991708434.finalproject.model.Recipe
 import week11.st991708434.finalproject.model.UserPreferences
 import week11.st991708434.finalproject.ui.components.GreenHeader
+import week11.st991708434.finalproject.ui.components.RecipeCard
 import week11.st991708434.finalproject.viewmodel.ChatViewModel
 
 @Composable
 fun ChatScreen(
     chatViewModel: ChatViewModel,
     userPreferences: UserPreferences?,
+    onRecipeClick: (Recipe) -> Unit,
+    onFavoriteClick: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by chatViewModel.uiState.collectAsState()
@@ -137,7 +141,12 @@ fun ChatScreen(
                     ) { message ->
                         when (message.role) {
                             ChatRole.USER -> UserMessageBubble(message)
-                            ChatRole.MODEL -> AIMessageBubble(message)
+                            ChatRole.MODEL -> AIMessageBubble(
+                                message = message,
+                                recipe = uiState.generatedRecipes[message.id],
+                                onRecipeClick = onRecipeClick,
+                                onFavoriteClick = onFavoriteClick
+                            )
                             ChatRole.SYSTEM -> {} // Not used yet
                         }
                     }
@@ -300,51 +309,39 @@ private fun UserMessageBubble(message: ChatMessage) {
 }
 
 @Composable
-private fun AIMessageBubble(message: ChatMessage) {
-    Row(
+private fun AIMessageBubble(
+    message: ChatMessage,
+    recipe: Recipe?,
+    onRecipeClick: (Recipe) -> Unit,
+    onFavoriteClick: (String, Boolean) -> Unit
+) {
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
+        horizontalAlignment = Alignment.Start
     ) {
+        // Text message bubble
         Surface(
             shape = RoundedCornerShape(16.dp, 16.dp, 16.dp, 4.dp),
             color = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier.widthIn(max = 280.dp)
         ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Text(
-                    text = message.content,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            Text(
+                text = message.content,
+                modifier = Modifier.padding(12.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
-                if (message.recipeTitle != null) {
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Restaurant,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = message.recipeTitle,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
-                    }
-                }
-            }
+        // Recipe Card (if available)
+        if (recipe != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            RecipeCard(
+                recipe = recipe,
+                onFavoriteClick = { isFavorite -> onFavoriteClick(recipe.id, isFavorite) },
+                onClick = { onRecipeClick(recipe) },
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }

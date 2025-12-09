@@ -5,6 +5,7 @@ data class ChatMessage(
     val content: String = "",
     val role: ChatRole = ChatRole.USER,
     val recipeTitle: String? = null,  // For AI messages, show which recipe was generated
+    val attachedRecipeId: String? = null,  // Reference to generated recipe for displaying card
     val timestamp: Long = System.currentTimeMillis()
 )
 
