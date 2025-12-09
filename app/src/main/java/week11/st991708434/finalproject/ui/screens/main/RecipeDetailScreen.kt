@@ -235,19 +235,19 @@ fun RecipeDetailScreen(
                     ) {
                         NutritionItem(
                             label = "Calories",
-                            value = recipe.nutritionalInfo.calories.toString()
+                            value = recipe.nutritionalInfo.calories.toInt().toString()
                         )
                         NutritionItem(
                             label = "Protein",
-                            value = "${recipe.nutritionalInfo.proteinGrams}g"
+                            value = "${String.format("%.1f", recipe.nutritionalInfo.proteinGrams)}g"
                         )
                         NutritionItem(
                             label = "Carbs",
-                            value = "${recipe.nutritionalInfo.carbsGrams}g"
+                            value = "${String.format("%.1f", recipe.nutritionalInfo.carbsGrams)}g"
                         )
                         NutritionItem(
                             label = "Fat",
-                            value = "${recipe.nutritionalInfo.fatGrams}g"
+                            value = "${String.format("%.1f", recipe.nutritionalInfo.fatGrams)}g"
                         )
                     }
                 }

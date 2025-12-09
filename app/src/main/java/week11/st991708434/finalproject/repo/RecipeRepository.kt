@@ -253,12 +253,12 @@ class RecipeRepository {
         @Suppress("UNCHECKED_CAST")
         val nutritionMap = data["nutritionalInfo"] as? Map<String, Any>
         val nutrition = Nutrition(
-            calories = (nutritionMap?.get("calories") as? Long)?.toInt() ?: 0,
-            proteinGrams = (nutritionMap?.get("proteinGrams") as? Long)?.toInt() ?: 0,
-            carbsGrams = (nutritionMap?.get("carbsGrams") as? Long)?.toInt() ?: 0,
-            fatGrams = (nutritionMap?.get("fatGrams") as? Long)?.toInt() ?: 0,
-            sugarGrams = (nutritionMap?.get("sugarGrams") as? Long)?.toInt() ?: 0,
-            fiberGrams = (nutritionMap?.get("fiberGrams") as? Long)?.toInt() ?: 0
+            calories = (nutritionMap?.get("calories") as? Number)?.toDouble() ?: 0.0,
+            proteinGrams = (nutritionMap?.get("proteinGrams") as? Number)?.toDouble() ?: 0.0,
+            carbsGrams = (nutritionMap?.get("carbsGrams") as? Number)?.toDouble() ?: 0.0,
+            fatGrams = (nutritionMap?.get("fatGrams") as? Number)?.toDouble() ?: 0.0,
+            sugarGrams = (nutritionMap?.get("sugarGrams") as? Number)?.toDouble() ?: 0.0,
+            fiberGrams = (nutritionMap?.get("fiberGrams") as? Number)?.toDouble() ?: 0.0
         )
 
         @Suppress("UNCHECKED_CAST")

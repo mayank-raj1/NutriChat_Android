@@ -120,12 +120,12 @@ class GeminiService {
                     "Step 2 instruction"
                   ],
                   "nutritionalInfo": {
-                    "calories": 0,
-                    "proteinGrams": 0,
-                    "carbsGrams": 0,
-                    "fatGrams": 0,
-                    "sugarGrams": 0,
-                    "fiberGrams": 0
+                    "calories": 0.0,
+                    "proteinGrams": 0.0,
+                    "carbsGrams": 0.0,
+                    "fatGrams": 0.0,
+                    "sugarGrams": 0.0,
+                    "fiberGrams": 0.0
                   },
                   "prepTimeMinutes": 0,
                   "cookTimeMinutes": 0,
@@ -287,12 +287,12 @@ class GeminiService {
                 "Step 2 instruction"
               ],
               "nutritionalInfo": {
-                "calories": 0,
-                "proteinGrams": 0,
-                "carbsGrams": 0,
-                "fatGrams": 0,
-                "sugarGrams": 0,
-                "fiberGrams": 0
+                "calories": 0.0,
+                "proteinGrams": 0.0,
+                "carbsGrams": 0.0,
+                "fatGrams": 0.0,
+                "sugarGrams": 0.0,
+                "fiberGrams": 0.0
               },
               "prepTimeMinutes": 0,
               "cookTimeMinutes": 0,
@@ -347,4 +347,5 @@ class GeminiService {
             ServingSize.FIVE_PLUS -> 5
         }
     }
+
 }

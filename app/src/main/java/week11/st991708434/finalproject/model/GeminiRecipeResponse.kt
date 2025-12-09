@@ -54,22 +54,22 @@ data class GeminiIngredient(
 
 data class GeminiNutrition(
     @SerializedName("calories")
-    val calories: Int = 0,
+    val calories: Double = 0.0,
 
     @SerializedName("proteinGrams")
-    val proteinGrams: Int = 0,
+    val proteinGrams: Double = 0.0,
 
     @SerializedName("carbsGrams")
-    val carbsGrams: Int = 0,
+    val carbsGrams: Double = 0.0,
 
     @SerializedName("fatGrams")
-    val fatGrams: Int = 0,
+    val fatGrams: Double = 0.0,
 
     @SerializedName("sugarGrams")
-    val sugarGrams: Int = 0,
+    val sugarGrams: Double = 0.0,
 
     @SerializedName("fiberGrams")
-    val fiberGrams: Int = 0
+    val fiberGrams: Double = 0.0
 )
 
 // Extension functions to convert Gemini DTOs to domain models
