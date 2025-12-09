@@ -1,6 +1,7 @@
 package week11.st991708434.finalproject.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +25,7 @@ data class MainUiState(
     val isLoggedOut: Boolean = false
 )
 
-class MainViewModel : ViewModel() {
+class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val authRepository = AuthRepository()
     private val userRepository = UserRepository()
@@ -83,7 +84,7 @@ class MainViewModel : ViewModel() {
         }
     }
 
-    // NEW: Generate recipes with Gemini
+    // Generate recipes with Gemini
     fun generateRecipes(count: Int = 5) {
         val preferences = _uiState.value.userPreferences
         if (preferences == null) {
@@ -100,7 +101,6 @@ class MainViewModel : ViewModel() {
 
         viewModelScope.launch {
             val result = recipeRepository.generateAndSaveRecipes(preferences, count)
-
             result.fold(
                 onSuccess = {
                     _uiState.value = _uiState.value.copy(

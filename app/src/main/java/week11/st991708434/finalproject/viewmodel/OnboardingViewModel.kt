@@ -184,4 +184,32 @@ class OnboardingViewModel : ViewModel() {
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)
     }
+
+    /**
+     * Initialize with existing preferences for edit mode
+     * Resets isSaved to false so user can save changes
+     */
+    fun initializeWithPreferences(preferences: UserPreferences) {
+        _uiState.value = OnboardingUiState(
+            currentStep = 1,
+            dietaryPreferences = preferences.dietaryPreferences.toSet(),
+            allergies = preferences.allergies.toSet(),
+            medicalConditions = preferences.medicalConditions.toSet(),
+            healthGoals = preferences.healthGoals.toSet(),
+            favoriteCuisines = preferences.favoriteCuisines.toSet(),
+            cookingTime = preferences.cookingTimePreference,
+            skillLevel = preferences.skillLevel,
+            servingSize = preferences.servingSizePreference,
+            isLoading = false,
+            isSaved = false,
+            error = null
+        )
+    }
+
+    /**
+     * Reset the view model state (for fresh onboarding)
+     */
+    fun reset() {
+        _uiState.value = OnboardingUiState()
+    }
 }

@@ -1,6 +1,7 @@
 package week11.st991708434.finalproject.ui.screens.main
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,9 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Card
@@ -34,7 +32,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import week11.st991708434.finalproject.viewmodel.MainViewModel
 
@@ -42,6 +40,7 @@ import week11.st991708434.finalproject.viewmodel.MainViewModel
 fun ProfileScreen(
     mainViewModel: MainViewModel,
     onLogout: () -> Unit,
+    onEditPreferences: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by mainViewModel.uiState.collectAsState()
@@ -99,7 +98,7 @@ fun ProfileScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            onClick = { /* Coming soon */ },
+            onClick = onEditPreferences,
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer
             )
@@ -145,46 +144,78 @@ fun ProfileScreen(
             Column(
                 modifier = Modifier.padding(16.dp)
             ) {
-                Text(
-                    text = "Preferences summary will appear here",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+                uiState.userPreferences?.let { prefs ->
+                    // Diet
+                    if (prefs.dietaryPreferences.isNotEmpty()) {
+                        PreferenceSummaryItem(
+                            label = "Diet",
+                            value = prefs.dietaryPreferences.joinToString(", ") { it.displayName }
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    }
 
-        Spacer(modifier = Modifier.height(24.dp))
+                    // Allergies
+                    if (prefs.allergies.isNotEmpty()) {
+                        PreferenceSummaryItem(
+                            label = "Allergies",
+                            value = prefs.allergies.joinToString(", ") { it.displayName }
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    }
 
-        // Settings section
-        Text(
-            text = "Settings",
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-        )
+                    // Medical Conditions
+                    if (prefs.medicalConditions.isNotEmpty()) {
+                        PreferenceSummaryItem(
+                            label = "Health Conditions",
+                            value = prefs.medicalConditions.joinToString(", ") { it.displayName }
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    }
 
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-        ) {
-            Column {
-                SettingsItem(
-                    icon = Icons.Default.Notifications,
-                    title = "Notifications",
-                    onClick = { /* Coming soon */ }
-                )
-                HorizontalDivider()
-                SettingsItem(
-                    icon = Icons.Default.Lock,
-                    title = "Privacy",
-                    onClick = { /* Coming soon */ }
-                )
-                HorizontalDivider()
-                SettingsItem(
-                    icon = Icons.Default.Info,
-                    title = "About",
-                    onClick = { /* Coming soon */ }
-                )
+                    // Health Goals
+                    if (prefs.healthGoals.isNotEmpty()) {
+                        PreferenceSummaryItem(
+                            label = "Goals",
+                            value = prefs.healthGoals.joinToString(", ") { it.displayName }
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    }
+
+                    // Cuisines
+                    if (prefs.favoriteCuisines.isNotEmpty()) {
+                        PreferenceSummaryItem(
+                            label = "Cuisines",
+                            value = prefs.favoriteCuisines.joinToString(", ") { it.displayName }
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    }
+
+                    // Cooking Time
+                    PreferenceSummaryItem(
+                        label = "Cooking Time",
+                        value = prefs.cookingTimePreference.displayName
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
+                    // Skill Level
+                    PreferenceSummaryItem(
+                        label = "Skill Level",
+                        value = prefs.skillLevel.displayName
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
+                    // Serving Size
+                    PreferenceSummaryItem(
+                        label = "Serving Size",
+                        value = prefs.servingSizePreference.displayName
+                    )
+                } ?: run {
+                    Text(
+                        text = "Complete onboarding to set preferences",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 
@@ -203,52 +234,52 @@ fun ProfileScreen(
             )
         }
 
-        // Version
-        Text(
-            text = "Version 1.0.0",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        // Version and attribution
+        Column(
             modifier = Modifier
                 .padding(16.dp)
-                .align(Alignment.CenterHorizontally)
-        )
+                .align(Alignment.CenterHorizontally),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Made with love by Mayank",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Version 1.0.0",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
 @Composable
-private fun SettingsItem(
-    icon: ImageVector,
-    title: String,
-    onClick: () -> Unit
+private fun PreferenceSummaryItem(
+    label: String,
+    value: String
 ) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.width(12.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f)
-            )
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(0.35f)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(0.65f),
+            textAlign = TextAlign.End
+        )
     }
 }
